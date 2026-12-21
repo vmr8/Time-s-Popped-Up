@@ -485,7 +485,8 @@
 
     .relationship-titlebar:active { cursor: grabbing; }
     .relationship-title { display: flex; min-width: 0; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .relationship-titlebar i { color: #ffd44f; }
+    .relationship-title > i { color: #ffd44f; }
+    .relationship-controls i { color: #111; }
     .relationship-typing { flex: 0 0 auto; color: #fff3a6; font-size: 9px; white-space: nowrap; animation: messenger-typing 1s steps(2, start) infinite; }
     .relationship-typing[hidden] { display: none; }
     .relationship-controls { display: flex; flex: 0 0 auto; gap: 2px; }
@@ -570,6 +571,22 @@
 
     @media (prefers-reduced-motion: reduce) {
       .relationship-message { animation: none; }
+    }
+
+    @media (max-height: 500px) {
+      .relationship-notification {
+        top: 6px;
+        left: 50%;
+        width: min(430px, calc(100vw - 20px));
+        max-height: 88px;
+        transform: translateX(-50%);
+      }
+      .relationship-titlebar { min-height: 22px; padding: 2px 5px; }
+      .relationship-controls button { width: 22px; height: 22px; }
+      .relationship-message { min-height: 0; max-height: 32px; overflow: auto; padding: 3px 7px; }
+      .relationship-reply { gap: 4px; padding: 3px; }
+      .relationship-reply input { padding: 3px; }
+      .relationship-reply button { padding: 2px 6px; }
     }
 
     .window#notepad-window { width: min(600px, calc(100vw - 28px)); }

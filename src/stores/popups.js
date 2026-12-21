@@ -86,10 +86,8 @@ export const usePopupsStore = defineStore('popups', () => {
     isWaveActive.value = true
     queuedPopups.value.push(...Array.from({ length: count }, (_, index) => ({
       waveId,
-      placement: index === antivirusIndex && antivirusMessage?.template === 'antivirus-toast'
-        ? 'bottom-right'
-        : index >= 5 ? 'around-chat' : 'random',
-      placementIndex: index >= 5 ? index - 5 : index,
+      placement: 'around-chat',
+      placementIndex: index,
       messageOverride: index === antivirusIndex ? antivirusMessage : null
     })))
     spawnNextPopup()
@@ -157,8 +155,8 @@ export const usePopupsStore = defineStore('popups', () => {
       currentWave.remaining += 2
     }
     queuedPopups.value.push(
-      { waveId: popup.waveId, placement: 'random', placementIndex: popupSequence },
-      { waveId: popup.waveId, placement: 'random', placementIndex: popupSequence + 1 }
+      { waveId: popup.waveId, placement: 'around-chat', placementIndex: popupSequence },
+      { waveId: popup.waveId, placement: 'around-chat', placementIndex: popupSequence + 1 }
     )
     if (spawnTimer === null) spawnNextPopup()
   }
@@ -213,7 +211,7 @@ export const usePopupsStore = defineStore('popups', () => {
     removePopup(id)
     createPopup({
       waveId: popup.waveId,
-      placement: 'random',
+      placement: 'around-chat',
       placementIndex: popupSequence,
       messageOverride: fullAntivirus
     })

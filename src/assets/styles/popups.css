@@ -712,3 +712,7 @@
   .dating-profiles { grid-template-columns: 1fr; }
   .dating-social-proof { justify-content: center; text-align: center; }
 }
+
+@media (max-height: 500px) {
+  .retro-popup { max-height: calc(100% - 116px); }
+}
