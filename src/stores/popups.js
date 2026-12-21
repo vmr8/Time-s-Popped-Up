@@ -86,7 +86,7 @@ export const usePopupsStore = defineStore('popups', () => {
     isWaveActive.value = true
     queuedPopups.value.push(...Array.from({ length: count }, (_, index) => ({
       waveId,
-      placement: 'around-chat',
+      placement: 'over-chat',
       placementIndex: index,
       messageOverride: index === antivirusIndex ? antivirusMessage : null
     })))
@@ -155,8 +155,8 @@ export const usePopupsStore = defineStore('popups', () => {
       currentWave.remaining += 2
     }
     queuedPopups.value.push(
-      { waveId: popup.waveId, placement: 'around-chat', placementIndex: popupSequence },
-      { waveId: popup.waveId, placement: 'around-chat', placementIndex: popupSequence + 1 }
+      { waveId: popup.waveId, placement: 'over-chat', placementIndex: popupSequence },
+      { waveId: popup.waveId, placement: 'over-chat', placementIndex: popupSequence + 1 }
     )
     if (spawnTimer === null) spawnNextPopup()
   }
@@ -198,7 +198,7 @@ export const usePopupsStore = defineStore('popups', () => {
 
   function createIdlePopup() {
     if (popupWindows.value.length > 0 || isWaveActive.value) return
-    createPopup({ placement: 'around-chat' })
+    createPopup({ placement: 'over-chat' })
   }
 
   function openAntivirus(id) {
@@ -211,7 +211,7 @@ export const usePopupsStore = defineStore('popups', () => {
     removePopup(id)
     createPopup({
       waveId: popup.waveId,
-      placement: 'around-chat',
+      placement: 'over-chat',
       placementIndex: popupSequence,
       messageOverride: fullAntivirus
     })
@@ -257,48 +257,17 @@ export const usePopupsStore = defineStore('popups', () => {
       }
     } else if (popup.placement === 'bottom-right') {
       position = { left: maxLeft, top: maxTop }
-    } else if (popup.placement === 'around-chat') {
+    } else if (popup.placement === 'over-chat') {
       const chat = document.querySelector('.relationship-notification')
       if (chat) {
         const chatRect = chat.getBoundingClientRect()
         const layerRect = layer.getBoundingClientRect()
         const chatLeft = chatRect.left - layerRect.left
         const chatTop = chatRect.top - layerRect.top
-        const chatRight = chatLeft + chatRect.width
-        const chatBottom = chatTop + chatRect.height
-        const gap = 12
-        const candidates = [
-          { left: chatLeft - element.offsetWidth - gap, top: chatTop },
-          { left: chatRight + gap, top: chatTop },
-          { left: chatLeft, top: chatTop - element.offsetHeight - gap },
-          { left: chatLeft, top: chatBottom + gap },
-          { left: chatLeft - element.offsetWidth - gap, top: chatBottom - element.offsetHeight },
-          { left: chatRight + gap, top: chatBottom - element.offsetHeight }
-        ]
-        position = candidates.filter(({ left, top }) => (
-          left >= 8
-          && left <= maxLeft
-          && top >= 8
-          && top <= maxTop
-          && (left + element.offsetWidth <= chatLeft - gap
-            || left >= chatRight + gap
-            || top + element.offsetHeight <= chatTop - gap
-            || top >= chatBottom + gap)
-        ))
-        if (position.length > 0) {
-          position = position[Math.floor(Math.random() * position.length)]
-        } else {
-          position = [
-            { left: 8, top: 8 },
-            { left: maxLeft, top: 8 },
-            { left: 8, top: maxTop },
-            { left: maxLeft, top: maxTop }
-          ].find(({ left, top }) => (
-            left + element.offsetWidth <= chatLeft - gap
-            || left >= chatRight + gap
-            || top + element.offsetHeight <= chatTop - gap
-            || top >= chatBottom + gap
-          ))
+        // Repartir los anuncios sobre el chat sin apilarlos en un ?nico punto.
+        position = {
+          left: chatLeft + chatRect.width * (0.1 + Math.random() * 0.8) - element.offsetWidth / 2,
+          top: chatTop + chatRect.height * Math.random() - element.offsetHeight / 2
         }
       }
     }

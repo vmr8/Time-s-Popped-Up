@@ -5,14 +5,20 @@
       <aside class="explorer-detail-pane">
         <h3>Imágenes familiares</h3>
         <i class="bi bi-images folder-detail-icon" aria-hidden="true"></i>
-        <p>Una pequeña colección de fotos guardadas en este equipo.</p>
+        <p>Fotos familiares y gatos de Internet.</p>
         <p>{{ photos.length }} imágenes</p>
+        <p>
+          Las fotos de Internet proceden de
+          <a href="https://thecatapi.com/" target="_blank" rel="noopener noreferrer">TheCatAPI</a>
+          y, si falta alguna, de
+          <a href="https://cataas.com/" target="_blank" rel="noopener noreferrer">CATAAS</a>.
+        </p>
       </aside>
       <div class="explorer-files">
         <p class="explorer-heading"><strong>Imágenes familiares</strong><span>{{ photos.length }} elementos</span></p>
-        <p v-if="isLoading" class="app-status-bar" role="status">Cargando imágenes desde Firebase...</p>
+        <p v-if="isLoading" class="app-status-bar" role="status">Cargando imágenes...</p>
         <p v-else-if="galleryMessage" class="app-status-bar" role="status">{{ galleryMessage }}</p>
-        <div v-else class="cat-gallery" aria-label="Galería de imágenes familiares">
+        <div v-if="photos.length" class="cat-gallery" aria-label="Galería de imágenes familiares">
           <button
             v-for="(photo, index) in photos"
             :key="photo.src"
@@ -67,15 +73,75 @@ const isLoading = ref(true)
 const galleryMessage = ref('')
 const selectedPhoto = computed(() => photos.value[selectedPhotoIndex.value] ?? null)
 
+function checkPhoto(photo) {
+  return new Promise(resolve => {
+    const image = new Image()
+    const timer = setTimeout(() => resolve(null), 8000)
+    image.onload = image.onerror = () => {
+      clearTimeout(timer)
+      resolve(image.naturalWidth ? photo : null)
+    }
+    image.src = photo.src
+  })
+}
+
+async function loadCatPhotos() {
+  const count = 10
+  const extra = []
+  try {
+    const response = await fetch('https://api.thecatapi.com/v1/images/search?limit=' + count, {
+      signal: AbortSignal.timeout(6000)
+    })
+    if (!response.ok) throw new Error('HTTP ' + response.status)
+    const cats = await response.json()
+    const urls = new Set(cats.map(cat => cat?.url).filter(url =>
+      typeof url === 'string' && url.startsWith('https://cdn2.thecatapi.com/images/')
+    ))
+    const results = await Promise.all([...urls].map((src, index) => checkPhoto({
+      src,
+      filename: 'Gato-' + src.split('/').pop(),
+      alt: 'Gato de TheCatAPI, foto ' + (index + 1)
+    })))
+    extra.push(...results.filter(Boolean))
+  } catch (error) {
+    console.warn('No se pudo consultar TheCatAPI. Se usará CATAAS.', error)
+  }
+
+  // CATAAS devuelve una imagen aleatoria directamente, sin consultar un catálogo JSON.
+  const batch = Date.now()
+  const backups = await Promise.all(Array.from({ length: count - extra.length }, (_, index) =>
+    checkPhoto({
+      src: 'https://cataas.com/cat?width=800&photo=' + batch + '-' + index,
+      filename: 'Gato-' + (extra.length + index + 1) + '.jpg',
+      alt: 'Gato de CATAAS, foto ' + (index + 1)
+    })
+  ))
+  return extra.concat(backups.filter(Boolean))
+}
+
 onMounted(async () => {
+  const catRequest = loadCatPhotos()
   const remotePhotos = await loadGalleryImages()
   photos.value = remotePhotos ?? []
-  galleryMessage.value = remotePhotos === null
-    ? 'No se pudo conectar con Firebase. Comprueba la configuración e inténtalo de nuevo.'
-    : remotePhotos.length === 0
-      ? 'No hay imágenes registradas en Firebase.'
-      : ''
+  galleryMessage.value = 'Cargando fotos adicionales...'
   isLoading.value = false
+
+  const cats = await catRequest
+  galleryMessage.value = ''
+  const sources = new Set(photos.value.map(photo => photo.src))
+  for (const cat of cats) {
+    if (sources.has(cat.src)) continue
+    photos.value.push(cat)
+    sources.add(cat.src)
+  }
+
+  if (!photos.value.length) {
+    galleryMessage.value = 'No hay imágenes disponibles en este momento.'
+  } else if (!cats.length) {
+    galleryMessage.value = 'No se pudieron cargar las fotos adicionales de Internet.'
+  } else if (remotePhotos === null) {
+    galleryMessage.value = 'Firebase no está disponible. Se muestran las fotos de Internet.'
+  }
 })
 
 async function openPhoto(index) {

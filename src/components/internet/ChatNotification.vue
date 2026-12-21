@@ -2,7 +2,6 @@
   <section
     ref="notification"
     class="relationship-notification"
-    :class="{ 'relationship-notification-front': popups.openPopupCount > 0 }"
     role="dialog"
     aria-label="Conversación con novia"
     aria-live="polite"
