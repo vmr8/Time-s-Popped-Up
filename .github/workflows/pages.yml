@@ -1,0 +1,56 @@
+﻿name: Publicar Vue en GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compilar con la configuración pública de Firebase
+        run: |
+          node --input-type=module <<'JS'
+          import { build } from 'vite'
+          const response = await fetch('https://time-s-popped-up.web.app/__/firebase/init.json')
+          if (!response.ok) throw new Error('Firebase HTTP ' + response.status)
+          const config = await response.json()
+          const fields = { API_KEY: 'apiKey', AUTH_DOMAIN: 'authDomain', PROJECT_ID: 'projectId', APP_ID: 'appId' }
+          for (const [name, field] of Object.entries(fields)) {
+            if (!config[field]) throw new Error('Falta ' + field)
+            process.env['VITE_FIREBASE_' + name] = config[field]
+          }
+          await build({ base: '/Time-s-Popped-Up/' })
+          JS
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+

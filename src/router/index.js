@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import BootView from '../views/BootView.vue'
 import DesktopView from '../views/DesktopView.vue'
 import LoginView from '../views/LoginView.vue'
@@ -11,7 +11,9 @@ import NotepadWindow from '../components/windows/NotepadWindow.vue'
 import PaintWindow from '../components/windows/PaintWindow.vue'
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: import.meta.env.BASE_URL === '/'
+    ? createWebHistory('/')
+    : createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'boot', component: BootView },
     { path: '/login', name: 'login', component: LoginView },
