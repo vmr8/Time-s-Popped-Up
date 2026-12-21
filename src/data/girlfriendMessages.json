@@ -1,0 +1,30 @@
+[
+  {
+    "sender": "novia: hola, ¿estás ahí?",
+    "text": "Hola, ¿estás ahí? Quería hablar contigo."
+  },
+  {
+    "sender": "novia: ¿por qué tardas tanto?",
+    "text": "Te escribí hace un rato. ¿No has visto mi mensaje?"
+  },
+  {
+    "sender": "novia: contéstame, por favor",
+    "text": "Te veo conectado. Me molesta tener que insistir para que me contestes."
+  },
+  {
+    "sender": "novia: ¿me estás ignorando?",
+    "text": "Siempre haces lo mismo y luego dices que no te diste cuenta."
+  },
+  {
+    "sender": "novia: ¿ya no te importo?",
+    "text": "Antes tenías ganas de hablar conmigo. Últimamente parece que te da igual."
+  },
+  {
+    "sender": "novia: estoy pensando en dejar lo nuestro",
+    "text": "No puedo seguir sintiéndome así. Estoy pensando seriamente en dejar lo nuestro si no podemos hablar."
+  },
+  {
+    "sender": "novia: lo dejamos, siempre estás igual.",
+    "text": "Estoy harta de esperar y de que pases de mí. Se acabó. Y no me escribas más."
+  }
+]

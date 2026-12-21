@@ -1,0 +1,1143 @@
+    :root {
+      color-scheme: dark;
+      --glass: rgba(215, 237, 255, .32);
+      --glass-edge: rgba(255, 255, 255, .72);
+      --ink: #17283a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      color: #fff;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #144b89;
+    }
+
+    .desktop {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background: #fff url("./assets/windows-2000-wallpaper.png") center / cover no-repeat;
+    }
+
+    .desktop::before,
+    .desktop::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      display: none;
+    }
+
+    .desktop::before {
+      width: 130vw;
+      height: 30vw;
+      right: -40vw;
+      bottom: 8vh;
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 50%;
+      box-shadow: 0 0 50px rgba(178, 232, 255, .22), inset 0 0 45px rgba(255,255,255,.12);
+      transform: rotate(-17deg);
+    }
+
+    .desktop::after {
+      width: 92vw;
+      height: 18vw;
+      right: -23vw;
+      bottom: 13vh;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 50%;
+      transform: rotate(-17deg);
+    }
+
+    .desktop-icons {
+      position: absolute;
+      z-index: 14;
+      inset: 8px auto 42px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .desktop-icon {
+      width: 78px;
+      min-height: 73px;
+      padding: 5px 3px;
+      border: 1px solid transparent;
+      border-radius: 0;
+      color: #142a48;
+      background: transparent;
+      text-align: center;
+      text-shadow: 0 1px 2px #fff, 0 0 5px #fff;
+      cursor: pointer;
+    }
+
+    .desktop-icon:hover,
+    .desktop-icon:focus-visible {
+      border: 1px dotted rgba(255,255,255,.9);
+      background: rgba(128, 180, 224, .28);
+      outline: none;
+    }
+
+    .desktop-icon .icon {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 27px;
+      line-height: 1;
+      filter: drop-shadow(1px 2px 1px rgba(0,0,0,.4));
+    }
+
+    .desktop-icon span:last-child {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .welcome-note {
+      position: absolute;
+      top: 45%;
+      right: 7vw;
+      max-width: 350px;
+      transform: translateY(-55%);
+      text-align: right;
+      text-shadow: 1px 2px 2px rgba(0, 34, 79, .5);
+      pointer-events: none;
+    }
+
+    .welcome-note .eyebrow {
+      color: rgba(255,255,255,.75);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .welcome-note h1 {
+      margin: 7px 0;
+      font-size: clamp(30px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+    }
+
+    .welcome-note p {
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+    }
+
+    .taskbar {
+      position: absolute;
+      z-index: 2000;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      height: 34px;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 5px 2px 3px;
+      border-top: 2px solid #f4f4f4;
+      background: #c0c0c0;
+      box-shadow: inset 0 1px #fff, inset 0 -1px #808080;
+    }
+
+    .start-button {
+      display: grid;
+      width: 65px;
+      height: 27px;
+      flex: 0 0 65px;
+      place-items: center;
+      border: 2px outset #e8e8e8;
+      border-radius: 0 12px 12px 0;
+      background: linear-gradient(180deg, #e1e1e1, #a9a9a9);
+      box-shadow: 1px 0 2px #555;
+      color: #111;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      text-shadow: none;
+      transition: filter .15s, transform .15s;
+    }
+
+    .start-button:hover { filter: brightness(1.05); }
+
+    .task-apps {
+      display: flex;
+      min-width: 0;
+      height: 26px;
+      flex: 1;
+      gap: 3px;
+      overflow: hidden;
+    }
+
+    .task-app {
+      display: flex;
+      min-width: 115px;
+      max-width: 200px;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px;
+      border: 2px outset #eee;
+      border-radius: 0;
+      color: #151515;
+      background: linear-gradient(180deg, #e8e8e8, #c0c0c0);
+      box-shadow: none;
+      font-size: 10px;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .task-app:hover { background: #e8e8e8; }
+    .task-app.active { border-style: inset; background: #b7b7b7; font-weight: 700; }
+
+    .task-app[hidden] { display: none; }
+
+    .tray {
+      display: flex;
+      height: 26px;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 8px;
+      padding: 0 6px;
+      border: 1px inset #eee;
+      background: #c0c0c0;
+      color: #111;
+      text-shadow: none;
+    }
+
+    .tray-icons { display: flex; gap: 7px; color: #222; font-size: 12px; }
+    .tray-icons button {
+      display: grid;
+      width: 20px;
+      height: 20px;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .tray-icons button:hover { background: #e7e7e7; outline: 1px outset #eee; }
+    .tray-icons button[aria-pressed="true"] { color: #a00000; }
+
+    #clock {
+      font-size: 10px;
+      line-height: 1.45;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .start-menu {
+      position: absolute;
+      z-index: 2500;
+      bottom: 35px;
+      left: 3px;
+      width: min(260px, calc(100vw - 8px));
+      overflow: hidden;
+      border: 2px outset #eee;
+      border-radius: 0;
+      background: #c0c0c0;
+      box-shadow: 2px 3px 5px rgba(0,0,0,.45);
+      color: #111;
+    }
+
+    .start-menu[hidden] { display: none; }
+
+    .menu-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px;
+      background: linear-gradient(120deg, rgba(20,82,147,.88), rgba(91,160,210,.78));
+      color: white;
+      text-shadow: 0 1px 3px #123c69;
+    }
+
+    .profile-avatar {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.86);
+      border-radius: 7px;
+      background: linear-gradient(145deg, #f8d792, #a16b4b);
+      color: #fff;
+      font-size: 24px;
+      box-shadow: 0 2px 8px #183e64;
+    }
+
+    .menu-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 205px; }
+    .menu-list { padding: 12px; }
+    .menu-list + .menu-list { border-left: 1px solid rgba(69,105,143,.2); background: rgba(225,237,248,.44); }
+
+    .menu-link {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      text-align: left;
+    }
+
+    .menu-link:hover { background: rgba(92,155,210,.2); }
+
+    .menu-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 7px;
+      padding: 10px 14px;
+      border-top: 1px solid rgba(75,105,139,.2);
+      background: rgba(190,213,235,.42);
+    }
+
+    .menu-footer button {
+      padding: 5px 12px;
+      border: 1px solid #6c8499;
+      border-radius: 4px;
+      background: linear-gradient(#fff, #d8e2eb);
+      color: #263b51;
+      font-size: 11px;
+    }
+    #restart-button { margin-right: auto; }
+
+    .window {
+      position: absolute;
+      z-index: 5;
+      top: 11%;
+      left: 50%;
+      width: min(560px, calc(100vw - 36px));
+      max-height: min(470px, calc(100vh - 100px));
+      overflow: hidden;
+      border: 2px outset #eee;
+      border-radius: 0;
+      background: #c0c0c0;
+      box-shadow: 3px 4px 7px rgba(0,0,0,.35);
+      color: #111;
+      transform: translateX(-50%);
+      backdrop-filter: none;
+    }
+
+    .window[hidden] { display: none; }
+
+    .window-titlebar {
+      display: flex;
+      height: 25px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 3px 0 7px;
+      border-bottom: 1px solid #808080;
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .window-titlebar:active { cursor: grabbing; }
+    .window-title { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; }
+    .window-controls { display: flex; gap: 2px; }
+
+    .window-control {
+      display: grid;
+      width: 20px;
+      height: 19px;
+      place-items: center;
+      border: 2px outset #eee;
+      border-radius: 0;
+      background: #c0c0c0;
+      color: #111;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .window-control.close {
+      border-color: #eee;
+      background: #c0c0c0;
+      color: #111;
+      text-shadow: none;
+    }
+
+    .window-body { max-height: 427px; padding: 23px; overflow-y: auto; }
+
+    .window-hero {
+      display: flex;
+      align-items: center;
+      gap: 19px;
+      margin: -23px -23px 20px;
+      padding: 24px;
+      background: linear-gradient(90deg, #dfeaf4, #c4d6e5);
+    }
+
+    .hero-orb {
+      display: grid;
+      width: 70px;
+      height: 70px;
+      flex: 0 0 70px;
+      place-items: center;
+      border: 2px solid rgba(255,255,255,.9);
+      border: 2px outset #eee;
+      border-radius: 0;
+      background: linear-gradient(135deg, #a6c7df, #3a6ea5);
+      box-shadow: 1px 2px 3px rgba(45,106,155,.25);
+      color: #fff;
+      font-size: 29px;
+    }
+
+    .window-hero h2 { margin: 0 0 5px; color: #12355a; font-size: 18px; font-weight: 700; }
+    .window-hero p { margin: 0; color: #41576a; font-size: 11px; }
+    .window-copy { color: #52677b; font-size: 13px; line-height: 1.7; }
+
+    .shortcut-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+
+    .shortcut-card {
+      padding: 13px 10px;
+      border: 1px solid #d5e0e9;
+      border-radius: 6px;
+      background: linear-gradient(#fff, #f1f6fa);
+      color: #324d66;
+      text-align: center;
+    }
+
+    .shortcut-card .icon { display: block; margin-bottom: 6px; font-size: 25px; }
+    .shortcut-card small { font-size: 10px; }
+    .window-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+    .cat-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      align-content: start;
+    }
+
+    .cat-photo {
+      position: relative;
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      margin: 0;
+      padding: 5px;
+      border: 1px solid #8e9ba8;
+      border-radius: 2px;
+      background: linear-gradient(#fff, #e8edf1);
+      box-shadow: 1px 2px 4px rgba(37, 67, 94, .2), inset 0 1px #fff;
+      color: #111;
+      font: inherit;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .cat-photo img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid #8997a4;
+      filter: saturate(.82) sepia(.1) contrast(1.05);
+    }
+
+    .cat-photo .cat-filename {
+      display: block;
+      padding: 5px 3px 2px;
+      color: #405365;
+      font-size: 9px;
+      line-height: 1.25;
+      text-align: left;
+    }
+
+    .explorer-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: -23px -23px 0;
+      padding: 8px 10px;
+      border-bottom: 1px solid #aebdca;
+      background: linear-gradient(#fff, #e4ebf1);
+    }
+
+    .explorer-path {
+      flex: 1;
+      min-width: 0;
+      padding: 4px 8px;
+      border: 1px solid #b9c5cf;
+      background: #fff;
+      color: #52677b;
+      font-size: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .explorer-view {
+      min-height: 300px;
+      overflow: auto;
+      border: 1px solid #aab9c7;
+      background: linear-gradient(#fff, #f3f6f9);
+    }
+
+    .explorer-files { min-width: 0; padding: 12px; }
+
+    .explorer-heading {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      color: #40586d;
+      font-size: 10px;
+    }
+
+    .explorer-heading strong { color: #2b4c6a; }
+
+    .window-footer button {
+      padding: 7px 13px;
+      border: 1px solid #9aabba;
+      border-radius: 4px;
+      background: linear-gradient(#fff, #e6edf3);
+      color: #344b60;
+      font-size: 11px;
+    }
+
+    .window-footer button.primary {
+      border-color: #4a88b4;
+      background: linear-gradient(#d8f0ff, #afd9f1);
+    }
+
+    .browser-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: -23px -23px 20px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #b6c6d4;
+      background: linear-gradient(#f7fafc, #e1e9ef);
+    }
+
+    .browser-toolbar button {
+      width: 28px;
+      height: 27px;
+      border: 1px solid #b4c1cc;
+      border-radius: 3px;
+      background: linear-gradient(#fff, #e6edf2);
+      color: #405970;
+    }
+
+    .browser-toolbar .input-group { min-width: 0; }
+    .browser-toolbar .form-control { height: 27px; padding: 3px 8px; font-size: 11px; }
+
+    .messenger-page {
+      display: grid;
+      grid-template-columns: minmax(112px, 30%) minmax(0, 1fr);
+      min-height: 310px;
+      border: 2px inset #eee;
+      background: #f5f8fc;
+      color: #17283a;
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+
+    .messenger-contacts {
+      padding: 10px 8px;
+      border-right: 1px solid #9aabba;
+      background: linear-gradient(#e9f1f8, #d1dfed);
+    }
+
+    .messenger-account {
+      margin: -10px -8px 10px;
+      padding: 10px 8px;
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .messenger-account i { margin-right: 4px; color: #9ee170; }
+    .messenger-contacts h2 { margin: 12px 0 6px; color: #31577a; font-size: 11px; }
+    .messenger-contact { padding: 7px 5px; border: 1px solid #9db5ca; background: #fff; color: #163f67; }
+    .messenger-contact i { margin-right: 5px; color: #39a642; }
+    .messenger-conversation { display: flex; min-width: 0; flex-direction: column; }
+    .messenger-conversation-header { padding: 10px; border-bottom: 1px solid #afc1d0; background: linear-gradient(#fff, #e5edf5); color: #173c60; font-weight: 700; }
+    .messenger-history { flex: 1; min-height: 160px; padding: 12px; background: #fff; color: #485968; line-height: 1.6; }
+    .messenger-history p { margin: 8px 0; }
+    .messenger-history .messenger-outgoing { color: #173c60; text-align: right; }
+    .messenger-history .messenger-outgoing strong { color: #0a246a; }
+    .messenger-compose { padding: 8px; border-top: 1px solid #aebdca; background: #e8edf2; color: #546372; }
+    .messenger-compose-box { height: 34px; margin-top: 5px; border: 2px inset #eee; background: #fff; }
+    .messenger-send-status { margin-top: 5px; color: #9a1717; font-size: 10px; font-weight: 700; }
+    .messenger-send-status[hidden] { display: none; }
+
+    @media (max-width: 600px) {
+      .desktop-icons { inset: 12px auto 68px 8px; gap: 3px; }
+      .desktop-icon { width: 75px; min-height: 75px; padding: 5px 2px; }
+      .desktop-icon .icon { font-size: 29px; }
+      .welcome-note { top: 45%; right: 6vw; max-width: 65%; }
+      .welcome-note p { font-size: 12px; }
+      .taskbar { height: 50px; padding-right: 7px; }
+      .task-app { min-width: 84px; max-width: 125px; padding: 0 8px; font-size: 10px; }
+      .tray { gap: 7px; padding: 0 7px; }
+      .tray-icons { gap: 5px; }
+      .relationship-typing { font-size: 8px; }
+      .shortcut-grid,
+      .cat-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .window { top: 12%; max-height: calc(100vh - 80px); }
+      .window-body { max-height: calc(100vh - 123px); padding: 18px; }
+      .window-hero { margin: -18px -18px 16px; padding: 18px; }
+      .hero-orb { width: 58px; height: 58px; flex-basis: 58px; font-size: 28px; }
+      .explorer-toolbar { margin: -18px -18px 0; padding: 7px; }
+      .explorer-view { min-height: 260px; }
+      .explorer-files { padding: 8px; }
+      .browser-toolbar { margin: -18px -18px 16px; padding: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    body { font-family: Tahoma, Arial, sans-serif; }
+    .desktop { background: #fff url("./assets/windows-2000-wallpaper.png") center / cover no-repeat; }
+    .welcome-note { display: none; }
+    .desktop-icons { gap: 1px; }
+    .desktop-icon { width: 82px; min-height: 73px; }
+    .desktop-icon .icon { color: #0a246a; }
+    .desktop-icon:hover,
+    .desktop-icon:focus-visible { background: rgba(215, 231, 247, .7); }
+    .desktop-icon.drop-target { border: 1px dotted #0a246a; background: rgba(255, 242, 120, .82); outline: 2px solid #fff; }
+    .desktop-icon span:last-child { font-size: 10px; }
+
+    .taskbar {
+      height: 32px;
+      gap: 3px;
+      padding: 2px 3px;
+      border-top: 2px solid #fff;
+      box-shadow: inset 0 1px #dfdfdf, inset 0 -1px #808080;
+      backdrop-filter: none;
+    }
+
+    .start-button {
+      width: 72px;
+      height: 26px;
+      flex-basis: 72px;
+      justify-content: flex-start;
+      gap: 4px;
+      padding: 0 6px;
+      border: 2px outset #eee;
+      border-radius: 0;
+      background: #c0c0c0;
+      box-shadow: none;
+      font-size: 11px;
+    }
+
+    .start-button i { color: #16803c; font-size: 15px; }
+    .task-apps { height: 26px; }
+    .task-app { min-width: 90px; max-width: 190px; height: 25px; }
+    .tray { height: 25px; }
+
+    .start-menu {
+      bottom: 31px;
+      width: min(250px, calc(100vw - 8px));
+      border: 2px outset #eee;
+      background: #c0c0c0;
+      box-shadow: 2px 3px 4px rgba(0,0,0,.45);
+    }
+
+    .menu-profile {
+      min-height: 37px;
+      gap: 7px;
+      padding: 5px 8px;
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      font-size: 11px;
+    }
+
+    .profile-avatar {
+      width: 26px;
+      height: 26px;
+      border: 1px solid #fff;
+      border-radius: 0;
+      background: #3a6ea5;
+      font-size: 14px;
+      box-shadow: none;
+    }
+
+    .menu-body { display: block; min-height: 0; padding: 4px 3px; }
+    .menu-list { padding: 2px; }
+    .menu-list + .menu-list { border-top: 1px solid #808080; border-left: 0; background: transparent; }
+    .menu-link { gap: 8px; padding: 6px 7px; border-radius: 0; color: #111; font-size: 11px; }
+    .menu-link i { width: 17px; color: #124e8b; font-size: 14px; text-align: center; }
+    .menu-link:hover { background: #0a246a; color: #fff; }
+    .menu-link:hover i { color: #fff; }
+    .menu-footer { padding: 4px; border-top: 1px solid #fff; background: #c0c0c0; }
+    .menu-footer button { padding: 4px 9px; border: 2px outset #eee; border-radius: 0; background: #c0c0c0; color: #111; font-size: 10px; }
+
+    .window {
+      top: 9%;
+      width: min(600px, calc(100vw - 28px));
+      max-height: calc(100vh - 48px);
+      border: 3px outset #d6d6d6;
+      border-radius: 0;
+      background: #c0c0c0;
+      box-shadow: 2px 3px 5px rgba(0,0,0,.38);
+      backdrop-filter: none;
+    }
+
+    .window#documents-window {
+      width: min(780px, calc(100vw - 28px));
+      max-height: calc(100vh - 48px);
+    }
+
+    .window-titlebar {
+      height: 25px;
+      padding-left: 5px;
+      border-bottom: 0;
+      background: linear-gradient(90deg, #0a246a 0%, #3a6ea5 72%, #7ba1c4 100%);
+    }
+
+    .window-title { font-size: 11px; }
+    .window-control { width: 19px; height: 18px; }
+    .window-body { max-height: calc(100vh - 80px); padding: 12px; }
+    .window-hero { margin: -12px -12px 12px; padding: 12px; background: #d7e3ef; }
+    .window-hero h2 { font-size: 17px; }
+    .hero-orb { width: 54px; height: 54px; flex-basis: 54px; font-size: 23px; }
+    .shortcut-card { border: 2px outset #eee; border-radius: 0; background: #d4d0c8; }
+    .window-footer button { border: 2px outset #eee; border-radius: 0; background: #d4d0c8; }
+    .window-footer button.primary { border-color: #eee; background: #d4d0c8; }
+
+    .explorer-menu {
+      display: flex;
+      gap: 17px;
+      margin: -12px -12px 0;
+      padding: 4px 9px;
+      border-bottom: 1px solid #808080;
+      background: #d4d0c8;
+      color: #111;
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+
+    .explorer-menu span:first-child::first-letter { text-decoration: underline; }
+    .explorer-classic-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 -12px;
+      padding: 5px 8px;
+      border-top: 1px solid #fff;
+      border-bottom: 1px solid #808080;
+      background: #d4d0c8;
+      color: #202020;
+      font: 10px Tahoma, Arial, sans-serif;
+      white-space: nowrap;
+    }
+
+    .explorer-toolbar {
+      margin: 0 -12px;
+      padding: 5px 8px;
+      border-bottom: 1px solid #808080;
+      background: #d4d0c8;
+    }
+
+    .explorer-tool { display: inline-flex; align-items: center; gap: 4px; }
+    .explorer-tool i { color: #174e82; font-size: 14px; }
+    .explorer-path {
+      margin: 5px 0 7px;
+      padding: 4px 6px;
+      border: 2px inset #eee;
+      background: #fff;
+      color: #111;
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+
+    .explorer-view {
+      display: grid;
+      grid-template-columns: 158px minmax(0, 1fr);
+      min-height: min(390px, calc(100vh - 230px));
+      border: 2px inset #eee;
+      background: #fff;
+    }
+
+    .explorer-detail-pane {
+      padding: 10px 8px;
+      border-right: 1px solid #9a9a9a;
+      background: linear-gradient(90deg, #f8f8f4, #e7e5d9);
+      color: #303030;
+      font: 10px/1.5 Tahoma, Arial, sans-serif;
+    }
+
+    .explorer-detail-pane h3 {
+      margin: 4px 0 7px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #4b7ca2;
+      color: #173d5c;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .folder-detail-icon {
+      display: block;
+      margin: 4px 0;
+      color: #c48b19;
+      font-size: 38px;
+      filter: drop-shadow(1px 2px 1px #777);
+    }
+
+    .explorer-files { padding: 10px; }
+    .explorer-heading { margin: 0 0 8px; padding-bottom: 4px; border-bottom: 1px solid #b4c0c9; font: 10px Tahoma, Arial, sans-serif; }
+    .cat-gallery { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 7px; }
+    .cat-photo { padding: 4px; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: center; }
+    .cat-photo img { width: 58px; height: 52px; margin: 0 auto; border: 0; object-fit: cover; filter: none; }
+    .cat-photo .cat-filename { padding: 3px 1px; color: #111; font: 10px/1.15 Tahoma, Arial, sans-serif; overflow-wrap: anywhere; text-align: center; }
+    .cat-photo:hover,
+    .cat-photo:focus-visible { outline: 1px dotted #555; background: #e8f1fa; }
+    .cat-photo:focus-visible { outline-offset: -2px; }
+
+    .photo-viewer {
+      width: min(900px, calc(100vw - 28px));
+      max-width: none;
+      max-height: calc(100vh - 40px);
+      padding: 0;
+      overflow: hidden;
+      border: 3px outset #d6d6d6;
+      background: #d4d0c8;
+      color: #111;
+      box-shadow: 3px 4px 12px rgba(0,0,0,.5);
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+
+    .photo-viewer::backdrop { background: rgba(0, 0, 0, .62); }
+    .photo-viewer-titlebar {
+      display: flex;
+      min-height: 28px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 5px 3px 9px;
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .photo-viewer-titlebar button,
+    .photo-viewer-footer button {
+      min-width: 28px;
+      min-height: 23px;
+      padding: 2px 8px;
+      border: 2px outset #eee;
+      border-radius: 0;
+      background: #d4d0c8;
+      color: #111;
+      font: inherit;
+    }
+
+    .photo-viewer-titlebar button { min-width: 22px; min-height: 20px; padding: 0 5px; font-size: 15px; line-height: 1; }
+    .photo-viewer figure { display: grid; max-height: calc(100vh - 116px); place-items: center; gap: 8px; margin: 0; padding: 12px; }
+    .photo-viewer-image { display: block; max-width: 100%; max-height: calc(100vh - 175px); object-fit: contain; border: 2px inset #eee; background: #fff; }
+    .photo-viewer figcaption { color: #111; font-weight: 700; }
+    .photo-viewer-footer { display: flex; justify-content: space-between; padding: 7px; border-top: 1px solid #808080; background: #c0c0c0; }
+
+    .browser-toolbar {
+      margin: -12px -12px 12px;
+      padding: 5px 8px;
+      border-bottom: 1px solid #808080;
+      background: #d4d0c8;
+    }
+
+    .browser-toolbar button { width: 26px; height: 25px; border: 2px outset #eee; border-radius: 0; background: #d4d0c8; }
+    .browser-toolbar .form-control { border: 2px inset #eee; border-radius: 0; }
+    .relationship-notification {
+      position: absolute;
+      z-index: 40;
+      top: 50%;
+      left: 50%;
+      width: min(430px, calc(100vw - 28px));
+      max-height: calc(100% - 24px);
+      overflow: auto;
+      border: 2px outset #ddd;
+      background: #d4d0c8;
+      box-shadow: 3px 4px 0 rgba(0,0,0,.35);
+      color: #111;
+      font: 11px Tahoma, Arial, sans-serif;
+      pointer-events: auto;
+      animation: messenger-arrive .18s ease-out both;
+      transform: translate(-50%, -50%);
+    }
+
+    .relationship-notification[hidden] { display: none; }
+    .relationship-titlebar {
+      display: flex;
+      min-height: 25px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 7px;
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .relationship-titlebar:active { cursor: grabbing; }
+    .relationship-title { display: flex; min-width: 0; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .relationship-titlebar i { color: #ffd44f; }
+    .relationship-typing { flex: 0 0 auto; color: #fff3a6; font-size: 9px; white-space: nowrap; animation: messenger-typing 1s steps(2, start) infinite; }
+    .relationship-typing[hidden] { display: none; }
+    .relationship-controls { display: flex; flex: 0 0 auto; gap: 2px; }
+    .relationship-controls button { width: 20px; height: 19px; padding: 0; border: 2px outset #eee; background: #d4d0c8; color: #111; font: bold 13px Arial, sans-serif; line-height: 12px; }
+    .relationship-message { min-height: 48px; padding: 9px 10px 5px; background: #fff; }
+    .relationship-reply { display: flex; gap: 5px; padding: 7px; border-top: 1px solid #aaa; }
+    .relationship-reply input {
+      min-width: 0;
+      flex: 1;
+      padding: 5px;
+      border: 2px inset #eee;
+      background: #fff;
+      color: #111;
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+
+    .relationship-reply button {
+      padding: 4px 9px;
+      border: 2px outset #eee;
+      background: #d4d0c8;
+      color: #111;
+      font: bold 10px Tahoma, Arial, sans-serif;
+    }
+
+    .relationship-reply button:active { border-style: inset; }
+    .relationship-reply button:disabled,
+    .relationship-reply input:disabled { color: #777; cursor: default; }
+    .relationship-send-status { margin: 0 7px 7px; color: #9a1717; font-weight: 700; }
+    .relationship-send-status[hidden] { display: none; }
+    .relationship-blocked { margin: 0 7px 7px; padding: 7px; border: 1px inset #eee; background: #ece9d8; color: #8a1010; font-weight: 700; }
+    .relationship-blocked[hidden] { display: none; }
+
+    @keyframes messenger-arrive {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes messenger-typing {
+      to { visibility: hidden; }
+    }
+
+    @media (max-width: 600px) {
+      .taskbar { height: 32px; }
+      .desktop-icons { inset: 5px auto 40px 4px; }
+      .desktop-icon { width: 68px; min-height: 66px; padding: 4px 2px; }
+      .desktop-icon .icon { font-size: 24px; }
+      .start-button { width: 65px; flex-basis: 65px; }
+      .task-app { min-width: 70px; max-width: 125px; padding: 0 5px; font-size: 9px; }
+      .tray { height: 25px; gap: 5px; padding: 0 4px; }
+      .tray-icons { gap: 4px; }
+      .window { top: 7%; max-height: calc(100vh - 44px); }
+      .window#documents-window { max-height: calc(100vh - 44px); }
+      .window-body { max-height: calc(100vh - 76px); padding: 9px; }
+      .explorer-menu { margin: -9px -9px 0; gap: 11px; padding: 4px 6px; font-size: 10px; }
+      .explorer-classic-toolbar { margin: 0 -9px; gap: 7px; padding: 5px 6px; font-size: 9px; overflow-x: auto; }
+      .explorer-path { font-size: 10px; }
+      .explorer-view { grid-template-columns: 105px minmax(0, 1fr); min-height: calc(100vh - 200px); }
+      .explorer-detail-pane { padding: 8px 6px; font-size: 9px; }
+      .explorer-files { padding: 7px 5px; }
+      .cat-gallery { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 4px; }
+      .cat-photo img { width: 48px; height: 43px; }
+      .cat-photo .cat-filename { font-size: 9px; }
+      .browser-toolbar { margin: -9px -9px 10px; }
+      .messenger-page { grid-template-columns: 102px minmax(0, 1fr); min-height: 270px; }
+      .messenger-contacts { padding: 8px 5px; }
+      .messenger-account { margin: -8px -5px 8px; padding: 8px 5px; font-size: 9px; }
+      .messenger-history { min-height: 130px; padding: 8px; }
+    }
+
+    .window#notepad-window { width: min(600px, calc(100vw - 28px)); }
+    .window#paint-window { width: min(760px, calc(100vw - 28px)); }
+    .notepad-body,
+    .paint-body { display: flex; flex-direction: column; gap: 8px; }
+    .app-menu-bar {
+      display: flex;
+      gap: 17px;
+      margin: -12px -12px 0;
+      padding: 4px 9px;
+      border-bottom: 1px solid #808080;
+      background: #d4d0c8;
+      color: #111;
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+    .app-menu-bar span:first-child::first-letter { text-decoration: underline; }
+    #notepad-text {
+      width: 100%;
+      min-height: 250px;
+      flex: 1;
+      resize: vertical;
+      padding: 7px;
+      border: 2px inset #eee;
+      border-radius: 0;
+      background: #fff;
+      color: #111;
+      font: 13px/1.45 "Courier New", monospace;
+    }
+    .app-status-bar {
+      min-height: 20px;
+      padding: 3px 6px;
+      border: 1px inset #eee;
+      background: #d4d0c8;
+      color: #333;
+      font: 10px Tahoma, Arial, sans-serif;
+    }
+    .paint-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      padding: 5px;
+      border: 1px inset #eee;
+      background: #d4d0c8;
+    }
+    .paint-prompt { margin: 0 3px; color: #222; font: 11px Tahoma, Arial, sans-serif; }
+    .paint-color {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 2px outset #eee;
+      background: var(--swatch-color);
+    }
+    .paint-color.selected { outline: 2px solid #0a246a; outline-offset: 1px; }
+    .paint-color:focus-visible { outline: 2px solid #0a246a; outline-offset: 2px; }
+    .paint-clear {
+      margin-left: auto;
+      padding: 4px 8px;
+      border: 2px outset #eee;
+      background: #d4d0c8;
+      color: #111;
+      font: 11px Tahoma, Arial, sans-serif;
+    }
+    .paint-canvas-wrap {
+      overflow: auto;
+      padding: 5px;
+      border: 2px inset #eee;
+      background: #808080;
+    }
+    #paint-canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #666;
+      background: #fff;
+      cursor: crosshair;
+      touch-action: none;
+    }
+    @media (max-width: 600px) {
+      .app-menu-bar { gap: 11px; margin: -9px -9px 0; padding: 4px 6px; font-size: 10px; }
+      .paint-toolbar { gap: 5px; }
+      .paint-color { width: 22px; height: 22px; }
+      .paint-clear { padding: 3px 6px; font-size: 10px; }
+    }
+
+    html.loading-cursor,
+    html.loading-cursor * { cursor: wait !important; }
+    .startup-screen {
+      position: fixed;
+      z-index: 20000;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+    .startup-screen[hidden],
+    .connection-screen[hidden] { display: none; }
+    .warning-screen { z-index: 20002; background: rgba(3, 17, 37, .96); color: #fff; }
+    .warning-panel {
+      display: grid;
+      width: min(460px, calc(100vw - 36px));
+      justify-items: center;
+      padding: 32px 28px;
+      border: 2px outset #d6d6d6;
+      background: #d4d0c8;
+      box-shadow: 4px 5px 0 rgba(0,0,0,.4);
+      color: #111;
+      text-align: center;
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    .warning-panel > i { margin-bottom: 12px; color: #165a9e; font-size: 34px; }
+    .warning-panel h1 { margin: 0 0 10px; color: #0a246a; font-size: 18px; font-weight: 700; }
+    .warning-panel p { margin: 0 0 22px; font-size: 13px; }
+    .boot-screen { background: #000; color: #fff; }
+    .boot-content { width: min(390px, calc(100vw - 48px)); text-align: center; }
+    .windows-mark {
+      display: grid;
+      width: 44px;
+      height: 39px;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      transform: skewY(-9deg);
+    }
+    .windows-mark span:nth-child(1) { background: #f04b32; }
+    .windows-mark span:nth-child(2) { background: #82c341; }
+    .windows-mark span:nth-child(3) { background: #168bd1; }
+    .windows-mark span:nth-child(4) { background: #ffc629; }
+    .boot-content > .windows-mark { margin: 0 auto 17px; }
+    .boot-content h1 { margin: 0; font-size: 24px; font-weight: 400; letter-spacing: .01em; }
+    .boot-content h1 small { display: block; margin-top: 4px; font-size: 17px; font-weight: 400; }
+    .boot-progress { margin: 38px auto 10px; padding: 4px; border: 1px solid #6f6f6f; background: #111; }
+    .boot-progress-track { height: 13px; overflow: hidden; background: #000; }
+    .boot-progress-track span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: repeating-linear-gradient(90deg, #2679d5 0 16px, transparent 16px 20px);
+      animation: boot-progress 2.7s linear forwards;
+    }
+    .boot-content p { margin: 11px 0 0; color: #bcbcbc; font-size: 11px; }
+    .login-screen { background: linear-gradient(135deg, #4d79a5, #174779 57%, #0c2e55); color: #fff; }
+    .login-panel {
+      width: min(560px, calc(100vw - 36px));
+      padding: 24px 28px 17px;
+      border: 2px solid #d5d9de;
+      background: #d4d0c8;
+      box-shadow: 4px 5px 0 rgba(0,0,0,.24);
+      color: #111;
+    }
+    .login-brand { display: flex; align-items: center; gap: 13px; padding-bottom: 15px; color: #0a246a; }
+    .login-brand strong,
+    .login-brand span { display: block; }
+    .login-brand strong { font-size: 22px; }
+    .login-brand span { color: #4b5968; font-size: 13px; }
+    .login-divider { height: 2px; margin: 0 -28px 20px; border-top: 1px solid #888; border-bottom: 1px solid #fff; }
+    .login-prompt { display: flex; align-items: center; gap: 14px; padding: 8px; border: 1px solid #a9a9a9; background: #ece9d8; }
+    .login-avatar { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border: 2px outset #eee; background: linear-gradient(#f5f5f5, #c5d3e2); color: #31577a; font-size: 30px; }
+    .login-user { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+    .login-user strong { color: #0a246a; font-size: 14px; }
+    .login-user span { color: #444; font-size: 11px; }
+    .login-accept { min-width: 76px; padding: 5px 12px; border: 2px outset #eee; background: #d4d0c8; color: #111; font: bold 11px Tahoma, Arial, sans-serif; }
+    .login-accept:active { border-style: inset; }
+    .login-footer { margin: 17px 0 0; color: #333; font-size: 10px; }
+    .connection-screen {
+      position: absolute;
+      z-index: 3000;
+      inset: 0 0 54px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,0,0,.18);
+    }
+    .connection-window { width: min(390px, calc(100vw - 30px)); border: 3px outset #ddd; background: #d4d0c8; color: #111; box-shadow: 3px 4px 10px rgba(0,0,0,.4); font: 11px Tahoma, Arial, sans-serif; }
+    .connection-window > header { padding: 6px 9px; background: linear-gradient(90deg, #0a246a, #3a6ea5); color: #fff; font-weight: 700; }
+    .connection-content { padding: 17px; }
+    .connection-message { display: flex; align-items: center; gap: 11px; min-height: 30px; font-size: 12px; }
+    .connection-spinner { width: 20px; height: 20px; flex: 0 0 auto; border: 3px solid #a8a8a8; border-top-color: #145ca8; border-radius: 50%; animation: connection-spin .8s linear infinite; }
+    .connection-progress { height: 17px; margin-top: 13px; padding: 2px; border: 2px inset #eee; background: #fff; }
+    .connection-progress span { display: block; width: 0; height: 100%; background: repeating-linear-gradient(90deg, #1268c4 0 13px, #fff 13px 15px); transition: width var(--connection-duration, 3500ms) linear; }
+    .connection-content p { margin: 9px 0 0; color: #555; font-size: 10px; }
+    @keyframes boot-progress { to { width: 100%; } }
+    @keyframes connection-spin { to { transform: rotate(360deg); } }
+    @media (max-width: 600px) {
+      .login-panel { padding: 19px 17px 14px; }
+      .login-divider { margin-right: -17px; margin-left: -17px; }
+      .login-prompt { gap: 9px; padding: 6px; }
+      .login-user span { font-size: 10px; }
+    }

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3a6ea5">
+  <title>Escritorio · Windows 2000</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./popups.css">
+</head>
+<body>
+  <section class="startup-screen warning-screen" id="warning-screen" aria-label="Aviso sobre la pieza" hidden>
+    <div class="warning-panel">
+      <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+      <h1>Antes de entrar</h1>
+      <p>Esta pieza usa sonido y muchas ventanas emergentes</p>
+      <button type="button" class="login-accept" id="enter-experience">Entrar</button>
+    </div>
+  </section>
+
+  <section class="startup-screen boot-screen" id="boot-screen" aria-label="Arranque de Windows 2000">
+    <div class="boot-content">
+      <div class="windows-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h1>Microsoft<small>Windows 2000 Professional</small></h1>
+      <div class="boot-progress" role="progressbar" aria-label="Arrancando Windows" aria-valuemin="0" aria-valuemax="100">
+        <div class="boot-progress-track"><span></span></div>
+      </div>
+      <p>Iniciando Windows...</p>
+    </div>
+  </section>
+
+  <section class="startup-screen login-screen" id="login-screen" aria-label="Inicio de sesión" hidden>
+    <div class="login-panel">
+      <div class="login-brand">
+        <div class="windows-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div><strong>Windows 2000</strong><span>Professional</span></div>
+      </div>
+      <div class="login-divider"></div>
+      <div class="login-prompt">
+        <div class="login-avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></div>
+        <div class="login-user"><strong>Usuario</strong><span>Haz clic en Aceptar para comenzar</span></div>
+        <button type="button" class="login-accept" id="login-accept">Aceptar</button>
+      </div>
+      <p class="login-footer">Para iniciar Windows, haga clic en su nombre de usuario.</p>
+    </div>
+  </section>
+
+  <main class="desktop" aria-label="Escritorio de Windows 2000" inert>
+    <nav class="desktop-icons" aria-label="Iconos del escritorio">
+      <button class="desktop-icon" data-window="computer-window" aria-label="Abrir Equipo">
+        <i class="icon bi bi-pc-display" aria-hidden="true"></i><span>Equipo</span>
+      </button>
+      <button class="desktop-icon" data-window="internet-window" aria-label="Abrir Internet Explorer">
+        <i class="icon bi bi-globe2" aria-hidden="true"></i><span>Internet Explorer</span>
+      </button>
+      <button class="desktop-icon" data-window="documents-window" aria-label="Abrir Imágenes familiares">
+        <i class="icon bi bi-folder2-open" aria-hidden="true"></i><span>Imágenes familiares</span>
+      </button>
+      <button class="desktop-icon" data-window="recycle-window" aria-label="Abrir Papelera de reciclaje">
+        <i class="icon bi bi-trash3" aria-hidden="true"></i><span>Papelera de reciclaje</span>
+      </button>
+      <button class="desktop-icon" data-window="notepad-window" aria-label="Abrir Bloc de notas">
+        <i class="icon bi bi-file-earmark-text" aria-hidden="true"></i><span>Bloc de notas</span>
+      </button>
+      <button class="desktop-icon" data-window="paint-window" aria-label="Abrir Paint">
+        <i class="icon bi bi-palette" aria-hidden="true"></i><span>Paint</span>
+      </button>
+      <button class="desktop-icon" data-notepad-document="Léeme.txt" aria-label="Abrir Léeme.txt en Bloc de notas">
+        <i class="icon bi bi-file-earmark-richtext" aria-hidden="true"></i><span>Léeme.txt</span>
+      </button>
+    </nav>
+
+    <section class="welcome-note" aria-label="Bienvenida">
+      <div class="eyebrow">Tu espacio digital</div>
+      <h1>Bienvenido.</h1>
+      <p>Un escritorio para volver a los buenos tiempos.</p>
+    </section>
+
+    <section class="window" id="computer-window" aria-label="Ventana de bienvenida de Windows 2000">
+      <header class="window-titlebar">
+        <div class="window-title"><i class="bi bi-windows" aria-hidden="true"></i> Centro de bienvenida</div>
+        <div class="window-controls">
+          <button class="window-control minimize" aria-label="Minimizar ventana">–</button>
+          <button class="window-control close" aria-label="Cerrar ventana">×</button>
+        </div>
+      </header>
+      <div class="window-body">
+        <div class="window-hero">
+          <div class="hero-orb" aria-hidden="true"><i class="bi bi-windows"></i></div>
+          <div>
+            <h2>¡Qué bueno verte!</h2>
+            <p>Windows 2000 · Professional</p>
+          </div>
+        </div>
+        <p class="window-copy">Todo está en su sitio. Abre tus carpetas, explora Internet o simplemente disfruta de las vistas desde tu nuevo escritorio.</p>
+        <div class="shortcut-grid">
+          <div class="shortcut-card"><i class="icon bi bi-pc-display" aria-hidden="true"></i><small>Equipo</small></div>
+          <div class="shortcut-card"><i class="icon bi bi-camera" aria-hidden="true"></i><small>Fotos</small></div>
+          <div class="shortcut-card"><i class="icon bi bi-music-note-beamed" aria-hidden="true"></i><small>Música</small></div>
+        </div>
+        <div class="window-footer"><button class="primary close-window">Empezar a explorar</button></div>
+      </div>
+    </section>
+
+    <section class="window" id="internet-window" aria-label="Ventana de Internet Explorer" hidden>
+      <header class="window-titlebar">
+        <div class="window-title"><i class="bi bi-globe2" aria-hidden="true"></i> Internet Explorer</div>
+        <div class="window-controls"><button class="window-control minimize" aria-label="Minimizar ventana">–</button><button class="window-control close" aria-label="Cerrar ventana">×</button></div>
+      </header>
+      <div class="window-body">
+        <div class="browser-toolbar">
+          <button aria-label="Atrás"><i class="bi bi-arrow-left"></i></button><button aria-label="Adelante"><i class="bi bi-arrow-right"></i></button><button aria-label="Actualizar"><i class="bi bi-arrow-clockwise"></i></button>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-globe2"></i></span><input class="form-control" value="http://messenger.msn.com" aria-label="Dirección web" readonly></div>
+        </div>
+        <section class="messenger-page" aria-label="Interfaz de Windows Messenger">
+          <aside class="messenger-contacts">
+            <div class="messenger-account"><i class="bi bi-circle-fill" aria-hidden="true"></i>Usuario conectado</div>
+            <strong>Contactos</strong>
+            <h2>En línea (1)</h2>
+            <div class="messenger-contact"><i class="bi bi-person-circle" aria-hidden="true"></i><span id="messenger-contact-status">novia · disponible</span></div>
+            <h2>Estado</h2>
+            <div id="messenger-presence">Disponible</div>
+          </aside>
+          <div class="messenger-conversation">
+            <div class="messenger-conversation-header"><i class="bi bi-chat-dots-fill" aria-hidden="true"></i> Conversación con novia</div>
+            <div class="messenger-history" aria-live="polite">
+              <p><strong>Windows Messenger:</strong> novia está conectada.</p>
+              <p id="girlfriend-transcript"><strong>novia:</strong> Hola, ¿estás ahí? Quería hablar contigo.</p>
+            </div>
+            <div class="messenger-compose"><strong>Escribe un mensaje:</strong><div class="messenger-compose-box" aria-hidden="true"></div><div class="messenger-send-status" id="messenger-send-status" role="status" hidden></div></div>
+          </div>
+        </section>
+        <div class="window-footer"><span class="me-auto align-self-center small text-secondary">Windows Messenger · conectado</span><button class="close-window">Cerrar</button></div>
+      </div>
+    </section>
+
+    <section class="window" id="documents-window" aria-label="Ventana de Imágenes familiares" hidden>
+      <header class="window-titlebar">
+        <div class="window-title"><i class="bi bi-folder2-open" aria-hidden="true"></i> Imágenes familiares</div>
+        <div class="window-controls"><button class="window-control minimize" aria-label="Minimizar ventana">–</button><button class="window-control close" aria-label="Cerrar ventana">×</button></div>
+      </header>
+      <div class="window-body">
+        <div class="explorer-menu" aria-label="Menú del explorador">
+          <span>Archivo</span><span>Edición</span><span>Ver</span><span>Favoritos</span><span>Herramientas</span><span>Ayuda</span>
+        </div>
+        <div class="explorer-classic-toolbar" aria-label="Barra de herramientas">
+          <span class="explorer-tool"><i class="bi bi-arrow-left-circle-fill"></i> Atrás</span>
+          <span class="explorer-tool"><i class="bi bi-arrow-right-circle-fill"></i> Adelante</span>
+          <span class="explorer-tool"><i class="bi bi-search"></i> Buscar</span>
+          <span class="explorer-tool"><i class="bi bi-folder2-open"></i> Carpetas</span>
+          <span class="explorer-tool"><i class="bi bi-clock-history"></i> Historial</span>
+        </div>
+        <div class="explorer-toolbar">
+          <span class="small text-secondary">Dirección</span>
+          <div class="explorer-path"><i class="bi bi-folder-fill text-warning"></i> C:\Documents and Settings\Usuario\Mis documentos\Imágenes familiares</div>
+        </div>
+        <div class="explorer-view">
+          <aside class="explorer-detail-pane" aria-label="Detalles de la carpeta">
+            <i class="folder-detail-icon bi bi-folder-fill" aria-hidden="true"></i>
+            <h3>Imágenes familiares</h3>
+            <div>Carpeta de archivos</div>
+            <hr>
+            <div>Contiene las fotos favoritas de la familia.</div>
+            <div class="mt-2">5 imágenes</div>
+          </aside>
+          <div class="explorer-files">
+            <div class="explorer-heading"><strong>Contenido de la carpeta</strong><span>5 objetos</span></div>
+            <div class="cat-gallery" id="cat-gallery">
+              <button class="cat-photo" type="button" aria-label="Abrir Gordito en el portátil.jpg"><img src="./assets/gordito-en-el-portatil.jpg" alt="Gatito junto a un portátil, con el flash de una cámara antigua"><span class="cat-filename">Gordito en el portátil.jpg</span></button>
+              <button class="cat-photo" type="button" aria-label="Abrir Peluchón dormido en el teclado.jpg"><img src="./assets/peluchon-en-el-teclado.jpg" alt="Gato dormido sobre el teclado de un portátil"><span class="cat-filename">Peluchón dormido en el teclado.jpg</span></button>
+              <button class="cat-photo" type="button" aria-label="Abrir Bigotitos y la tele.jpg"><img src="./assets/gato-mirando-la-tele.jpg" alt="Gato sentado mirando un televisor de tubo"><span class="cat-filename">Bigotitos y la tele.jpg</span></button>
+              <button class="cat-photo" type="button" aria-label="Abrir Peluchón portátil.jpg"><img src="./assets/peluchon-portatil.jpg" alt="Gato peludo sentado encima de un ordenador portátil"><span class="cat-filename">Peluchón portátil.jpg</span></button>
+              <button class="cat-photo" type="button" aria-label="Abrir Ojitos curiosos.jpg"><img src="./assets/ojitos-curiosos.jpg" alt="Gato mirando a la cámara en una foto doméstica antigua"><span class="cat-filename">Ojitos curiosos.jpg</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="recycle-window" aria-label="Ventana de Papelera de reciclaje" hidden>
+      <header class="window-titlebar">
+        <div class="window-title"><i class="bi bi-trash3" aria-hidden="true"></i> Papelera de reciclaje</div>
+        <div class="window-controls"><button class="window-control minimize" aria-label="Minimizar ventana">–</button><button class="window-control close" aria-label="Cerrar ventana">×</button></div>
+      </header>
+      <div class="window-body">
+        <div class="window-hero"><div class="hero-orb" aria-hidden="true"><i class="bi bi-trash3"></i></div><div><h2>La papelera está vacía</h2><p>No hay elementos para mostrar</p></div></div>
+        <p class="window-copy">Los archivos que elimines aparecerán aquí. Puedes restaurarlos o liberar espacio cuando quieras.</p>
+      </div>
+    </section>
+
+    <section class="window app-window" id="notepad-window" aria-label="Ventana del Bloc de notas" hidden>
+      <header class="window-titlebar">
+        <div class="window-title"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Borrador.txt - Bloc de notas</div>
+        <div class="window-controls"><button class="window-control minimize" aria-label="Minimizar ventana">–</button><button class="window-control close" aria-label="Cerrar ventana">×</button></div>
+      </header>
+      <div class="window-body notepad-body">
+        <div class="app-menu-bar" aria-hidden="true"><span>Archivo</span><span>Edición</span><span>Formato</span><span>Ver</span><span>Ayuda</span></div>
+        <textarea id="notepad-text" aria-label="Texto del Bloc de notas" spellcheck="false"></textarea>
+        <div class="app-status-bar" id="notepad-status">Borrador.txt · Listo</div>
+      </div>
+    </section>
+
+    <section class="window app-window" id="paint-window" aria-label="Ventana de Paint" hidden>
+      <header class="window-titlebar">
+        <div class="window-title"><i class="bi bi-palette" aria-hidden="true"></i> Paint</div>
+        <div class="window-controls"><button class="window-control minimize" aria-label="Minimizar ventana">–</button><button class="window-control close" aria-label="Cerrar ventana">×</button></div>
+      </header>
+      <div class="window-body paint-body">
+        <div class="app-menu-bar" aria-hidden="true"><span>Archivo</span><span>Edición</span><span>Ver</span><span>Imagen</span><span>Ayuda</span></div>
+        <div class="paint-toolbar" role="toolbar" aria-label="Herramientas de Paint">
+          <span class="paint-prompt">Color:</span>
+          <button type="button" class="paint-color selected" data-color="#111111" aria-label="Color negro" aria-pressed="true" style="--swatch-color:#111111"></button>
+          <button type="button" class="paint-color" data-color="#d62222" aria-label="Color rojo" aria-pressed="false" style="--swatch-color:#d62222"></button>
+          <button type="button" class="paint-color" data-color="#1768c4" aria-label="Color azul" aria-pressed="false" style="--swatch-color:#1768c4"></button>
+          <button type="button" class="paint-color" data-color="#218c3a" aria-label="Color verde" aria-pressed="false" style="--swatch-color:#218c3a"></button>
+          <button type="button" class="paint-color" data-color="#f0c419" aria-label="Color amarillo" aria-pressed="false" style="--swatch-color:#f0c419"></button>
+          <button type="button" id="paint-clear" class="paint-clear"><i class="bi bi-eraser" aria-hidden="true"></i> Borrar</button>
+        </div>
+        <div class="paint-canvas-wrap">
+          <canvas id="paint-canvas" width="700" height="420" aria-label="Lienzo de Paint"></canvas>
+        </div>
+        <div class="app-status-bar">Lienzo · 700 × 420 px</div>
+      </div>
+    </section>
+
+    <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-caption">
+      <header class="photo-viewer-titlebar">
+        <span><i class="bi bi-image" aria-hidden="true"></i> Visor de imágenes</span>
+        <button type="button" class="close-photo-viewer" aria-label="Cerrar imagen">×</button>
+      </header>
+      <figure>
+        <img class="photo-viewer-image" id="photo-viewer-image" alt="">
+        <figcaption id="photo-viewer-caption"></figcaption>
+      </figure>
+      <footer class="photo-viewer-footer">
+        <button type="button" id="photo-viewer-previous">◀ Anterior</button>
+        <button type="button" id="photo-viewer-next">Siguiente ▶</button>
+      </footer>
+    </dialog>
+
+    <aside class="start-menu" id="start-menu" aria-label="Menú Inicio" hidden>
+      <div class="menu-profile">
+        <div class="profile-avatar" aria-hidden="true"><i class="bi bi-person-fill"></i></div>
+        <div><strong>Usuario</strong><div class="small opacity-75">Sesión iniciada</div></div>
+      </div>
+      <div class="menu-body">
+        <div class="menu-list">
+          <button class="menu-link" data-window="internet-window"><i class="bi bi-globe2"></i> Internet Explorer</button>
+          <button class="menu-link" data-window="documents-window"><i class="bi bi-folder2-open"></i> Imágenes familiares</button>
+          <button class="menu-link" data-window="computer-window"><i class="bi bi-pc-display"></i> Equipo</button>
+          <button class="menu-link" data-window="recycle-window"><i class="bi bi-trash3"></i> Papelera</button>
+        </div>
+        <div class="menu-list">
+          <button class="menu-link"><i class="bi bi-images"></i> Imágenes</button>
+          <button class="menu-link"><i class="bi bi-music-note-beamed"></i> Música</button>
+          <button class="menu-link"><i class="bi bi-gear"></i> Panel de control</button>
+          <button class="menu-link"><i class="bi bi-question-circle"></i> Ayuda y soporte</button>
+          <button class="menu-link" data-window="notepad-window"><i class="bi bi-file-earmark-text"></i> Bloc de notas</button>
+          <button class="menu-link" data-window="paint-window"><i class="bi bi-palette"></i> Paint</button>
+        </div>
+      </div>
+      <div class="menu-footer">
+      <button id="restart-button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Reiniciar</button>
+      <button id="power-button">⏻ &nbsp; Apagar equipo</button>
+      </div>
+    </aside>
+
+    <aside class="popup-layer" id="popup-layer" aria-label="Ventanas emergentes ficticias">
+      <div class="popup-toolbar" id="popup-toolbar" hidden>
+        <span id="popup-status">Windows Messenger</span>
+        <button id="close-all-popups">Cerrar todas</button>
+        <button id="close-browser"><i class="bi bi-x-circle"></i> Cerrar Internet Explorer</button>
+      </div>
+      <aside class="relationship-notification" id="relationship-notification" aria-live="polite" hidden>
+        <div class="relationship-titlebar" id="relationship-titlebar">
+          <span class="relationship-title"><i class="bi bi-chat-heart-fill" aria-hidden="true"></i><span id="relationship-sender">novia: mensaje</span></span>
+          <span class="relationship-typing" id="relationship-typing" hidden>novia está escribiendo...</span>
+          <span class="relationship-controls">
+            <button type="button" id="minimize-relationship" aria-label="Minimizar conversación">–</button>
+            <button type="button" id="close-relationship" aria-label="Cerrar conversación">×</button>
+          </span>
+        </div>
+        <div class="relationship-message" id="relationship-message"></div>
+        <div class="relationship-blocked" id="relationship-blocked" hidden>Este usuario te ha bloqueado y no puedes responder.</div>
+        <form class="relationship-reply" id="relationship-reply">
+          <input id="relationship-input" type="text" aria-label="Responder a la novia" placeholder="Escribe una respuesta...">
+          <button type="submit">Enviar</button>
+        </form>
+        <div class="relationship-send-status" id="relationship-send-status" role="status" hidden></div>
+      </aside>
+    </aside>
+
+    <footer class="taskbar">
+      <button class="start-button" id="start-button" aria-label="Abrir menú Inicio" aria-expanded="false"><i class="bi bi-windows"></i> Inicio</button>
+      <div class="task-apps" aria-label="Aplicaciones abiertas">
+        <button class="task-app active" data-task-window="computer-window"><i class="bi bi-windows"></i> Centro de bienvenida</button>
+        <button class="task-app" data-task-window="internet-window" hidden><i class="bi bi-globe2"></i> Internet Explorer</button>
+        <button class="task-app" data-task-window="relationship-notification" hidden><i class="bi bi-chat-dots-fill"></i> Conversación con novia</button>
+        <button class="task-app" data-task-window="documents-window" hidden><i class="bi bi-folder2-open"></i> Imágenes familiares</button>
+        <button class="task-app" data-task-window="recycle-window" hidden><i class="bi bi-trash3"></i> Papelera</button>
+        <button class="task-app" data-task-window="notepad-window" hidden><i class="bi bi-file-earmark-text"></i> Bloc de notas</button>
+        <button class="task-app" data-task-window="paint-window" hidden><i class="bi bi-palette"></i> Paint</button>
+      </div>
+      <div class="tray">
+        <div class="tray-icons">
+          <button type="button" id="mute-button" aria-label="Silenciar sonido" aria-pressed="false" title="Silenciar sonido"><i class="bi bi-volume-up-fill" aria-hidden="true"></i></button>
+          <i class="bi bi-wifi" aria-hidden="true"></i>
+        </div>
+        <div id="clock" aria-label="Fecha y hora"></div>
+      </div>
+    </footer>
+    <section class="connection-screen" id="connection-screen" aria-label="Conectando con Windows Messenger" role="status" aria-busy="true" hidden>
+      <div class="connection-window">
+        <header><i class="bi bi-globe2" aria-hidden="true"></i> Conectando...</header>
+        <div class="connection-content">
+          <div class="connection-message"><span class="connection-spinner" aria-hidden="true"></span><span id="connection-message">Conectando con Messenger...</span></div>
+          <div class="connection-progress" role="progressbar" aria-label="Conectando" aria-valuemin="0" aria-valuemax="100">
+            <span id="connection-progress-fill"></span>
+          </div>
+          <p>Estableciendo conexión con el servidor...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./popups-data.js"></script>
+  <script src="./main.js"></script>
+</body>
+</html>

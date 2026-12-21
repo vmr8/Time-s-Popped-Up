@@ -1,0 +1,25 @@
+    :root {
+      color-scheme: dark;
+      --glass: rgba(215, 237, 255, .32);
+      --glass-edge: rgba(255, 255, 255, .72);
+      --ink: #17283a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      margin: 0;
+      color: #fff;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #144b89;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+
+    body { font-family: Tahoma, Arial, sans-serif; }

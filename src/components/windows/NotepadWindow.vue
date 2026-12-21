@@ -1,0 +1,63 @@
+<template>
+  <div class="notepad-body">
+    <div class="notepad-toolbar" aria-label="Acciones del documento">
+      <button class="window-footer-button" type="button" @click="saveDraft">Guardar</button>
+      <button class="window-footer-button" type="button" @click="clearDraft">Borrar texto</button>
+      <button class="window-footer-button" type="button" @click="downloadDraft">Guardar como .txt</button>
+    </div>
+    <textarea
+      id="notepad-text"
+      v-model="text"
+      aria-label="Texto del Bloc de notas"
+      spellcheck="false"
+      placeholder="Escribe aquí..."
+    ></textarea>
+    <div class="app-status-bar" role="status" aria-live="polite">{{ status }}</div>
+  </div>
+</template>
+
+<script setup>
+import { ref, watch } from 'vue'
+
+const storageKey = 'practica-web-notepad'
+const text = ref(readDraft())
+const status = ref('El borrador se guarda automáticamente en este navegador.')
+
+function readDraft() {
+  try {
+    return window.localStorage.getItem(storageKey) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function saveDraft() {
+  try {
+    window.localStorage.setItem(storageKey, text.value)
+    status.value = `Guardado localmente a las ${new Intl.DateTimeFormat('es-ES', {
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(new Date())}.`
+  } catch {
+    status.value = 'No se pudo guardar en este navegador.'
+  }
+}
+
+function clearDraft() {
+  text.value = ''
+  saveDraft()
+}
+
+function downloadDraft() {
+  const file = new Blob([text.value], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'Borrador.txt'
+  link.click()
+  URL.revokeObjectURL(url)
+  status.value = 'Descarga de Borrador.txt iniciada.'
+}
+
+watch(text, saveDraft)
+</script>

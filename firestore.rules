@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /galleryImages/{imageId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    match /interactionEvents/{eventId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['eventType', 'popupTemplate', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['eventType', 'popupTemplate', 'createdAt'])
+        && request.resource.data.eventType in ['popup_opened', 'popup_closed']
+        && request.resource.data.popupTemplate is string
+        && request.resource.data.popupTemplate.size() <= 60
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+  }
+}
