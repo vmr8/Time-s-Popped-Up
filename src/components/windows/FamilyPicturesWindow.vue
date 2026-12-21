@@ -21,7 +21,7 @@
             :aria-label="`Abrir ${photo.filename}`"
             @click="openPhoto(index)"
           >
-            <img :src="photo.src" :alt="photo.alt" loading="lazy">
+            <img :src="photo.src" :alt="photo.alt" loading="eager">
             <span class="cat-filename">{{ photo.filename }}</span>
           </button>
         </div>

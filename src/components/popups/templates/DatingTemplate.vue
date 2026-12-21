@@ -87,10 +87,6 @@
       Anuncio personalizado según tu actividad reciente: has ignorado {{ ignoredMessageCount }} mensajes
     </p>
     <p class="dating-countdown">Oferta válida: <time>{{ formattedCountdown }}</time></p>
-    <label class="dating-terms">
-      <input type="checkbox" checked>
-      <span>Acepto los términos</span>
-    </label>
     <div class="retro-popup-actions dating-final-actions">
       <button type="button" @click="emit('dismiss')">¡CONOCER GENTE!</button>
       <button type="button" @click="emit('dismiss')">No, gracias</button>

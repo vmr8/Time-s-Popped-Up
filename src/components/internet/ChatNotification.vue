@@ -1,5 +1,12 @@
 <template>
-  <section ref="notification" class="relationship-notification" role="dialog" aria-label="Conversación con novia" aria-live="polite">
+  <section
+    ref="notification"
+    class="relationship-notification"
+    :class="{ 'relationship-notification-front': popups.openPopupCount > 0 }"
+    role="dialog"
+    aria-label="Conversación con novia"
+    aria-live="polite"
+  >
     <div class="relationship-titlebar" @pointerdown="startDragging">
       <span class="relationship-title"><i class="bi bi-chat-heart-fill" aria-hidden="true"></i>{{ currentMessage.sender }}</span>
       <span v-if="popups.openPopupCount > 0" class="relationship-typing">novia está escribiendo…</span>

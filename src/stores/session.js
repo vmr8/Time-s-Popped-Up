@@ -1,11 +1,13 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { playMessengerSound, setAudioMuted } from '../composables/useAudio'
 import girlfriendMessages from '../data/girlfriendMessages.json'
 
 export const useSessionStore = defineStore('session', () => {
+  const animationPreferenceKey = 'practica-web-animations-paused'
   const isMuted = ref(false)
   const isStartMenuOpen = ref(false)
+  const areAnimationsPaused = ref(readAnimationPreference())
   const currentMessageIndex = ref(0)
   const replyPending = ref(false)
   const finalReached = ref(false)
@@ -14,6 +16,27 @@ export const useSessionStore = defineStore('session', () => {
   const sendStatus = ref('')
   const isChatNotificationVisible = ref(false)
   const isChatNotificationMinimized = ref(false)
+
+  function readAnimationPreference() {
+    if (typeof window === 'undefined') return false
+
+    try {
+      const savedPreference = window.localStorage.getItem(animationPreferenceKey)
+      if (savedPreference !== null) return savedPreference === 'true'
+    } catch {
+      // Fall back to the system preference when local storage is unavailable.
+    }
+
+    return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  }
+
+  watch(areAnimationsPaused, (isPaused) => {
+    try {
+      window.localStorage.setItem(animationPreferenceKey, String(isPaused))
+    } catch {
+      // The control remains usable for the current session without local storage.
+    }
+  })
 
   function toggleMuted() {
     isMuted.value = !isMuted.value
@@ -101,6 +124,7 @@ export const useSessionStore = defineStore('session', () => {
   return {
     advanceMessage,
     advanceIncomingMessage,
+    areAnimationsPaused,
     cancelInternetActivity,
     closeChatNotification,
     closeStartMenu,

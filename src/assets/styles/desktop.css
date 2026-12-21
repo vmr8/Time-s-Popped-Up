@@ -379,8 +379,26 @@
     .menu-link i { width: 17px; color: #124e8b; font-size: 14px; text-align: center; }
     .menu-link:hover { background: #0a246a; color: #fff; }
     .menu-link:hover i { color: #fff; }
+    .menu-motion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 7px;
+      color: #111;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .menu-motion-toggle input { width: 14px; height: 14px; flex: 0 0 auto; margin: 0; accent-color: #0a246a; }
+    .menu-motion-toggle:focus-within { outline: 1px dotted #0a246a; }
     .menu-footer { padding: 4px; border-top: 1px solid #fff; background: #c0c0c0; }
     .menu-footer button { padding: 4px 9px; border: 2px outset #eee; border-radius: 0; background: #c0c0c0; color: #111; font-size: 10px; }
+
+    .desktop.animations-paused *,
+    .desktop.animations-paused *::before,
+    .desktop.animations-paused *::after {
+      animation-play-state: paused !important;
+      transition-duration: 0s !important;
+    }
 
     @media (max-width: 600px) {
       .taskbar { height: 32px; }

@@ -20,12 +20,24 @@
 import { ref, watch } from 'vue'
 
 const storageKey = 'practica-web-notepad'
+const projectDescription = `TIME'S POPPED UP es una obra de net.art sobre la desconexión que provoca la sobrecarga digital. Recrea un escritorio de Windows 2000 donde una conversación y una lluvia de anuncios compiten por la atención. Al responder y cerrar ventanas, la persona participa en un ciclo de distracción que invita a preguntarse qué queda oculto tras el ruido de Internet.
+
+La experiencia combina rutas en Vue, mensajes y pop-ups guardados como JSON, animaciones, sonidos y eventos anónimos registrados en Firebase. Las imágenes de la galería se cargan desde las URLs guardadas en Firestore.`
 const text = ref(readDraft())
 const status = ref('El borrador se guarda automáticamente en este navegador.')
 
 function readDraft() {
   try {
-    return window.localStorage.getItem(storageKey) ?? ''
+    const savedText = window.localStorage.getItem(storageKey)
+    if (savedText === null) return projectDescription
+
+    if (savedText.startsWith('¿ESTÁS AHÍ? es una obra de net.art')) {
+      const updatedText = savedText.replace(/^¿ESTÁS AHÍ\?/, "TIME'S POPPED UP")
+      window.localStorage.setItem(storageKey, updatedText)
+      return updatedText
+    }
+
+    return savedText
   } catch {
     return ''
   }

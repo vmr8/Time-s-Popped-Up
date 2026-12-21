@@ -467,6 +467,7 @@
     }
 
     .relationship-notification[hidden] { display: none; }
+    .relationship-notification-front { z-index: 1100; }
     .relationship-titlebar {
       display: flex;
       min-height: 25px;

@@ -1,5 +1,10 @@
 <template>
-  <main v-if="!isPoweredOff" class="desktop" aria-label="Escritorio de Windows 2000">
+  <main
+    v-if="!isPoweredOff"
+    class="desktop"
+    :class="{ 'animations-paused': session.areAnimationsPaused }"
+    aria-label="Escritorio de Windows 2000"
+  >
     <DesktopIcons />
     <section class="welcome-note" aria-label="Bienvenida">
       <div class="eyebrow">Tu espacio digital</div>

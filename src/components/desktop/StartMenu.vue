@@ -14,6 +14,10 @@
         <button class="menu-link" type="button" @click="launchWindow('documents-window')"><i class="bi bi-folder2-open" aria-hidden="true"></i> Imágenes familiares</button>
         <button class="menu-link" type="button" @click="launchWindow('notepad-window')"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Bloc de notas</button>
         <button class="menu-link" type="button" @click="launchWindow('paint-window')"><i class="bi bi-palette" aria-hidden="true"></i> Paint</button>
+        <label class="menu-motion-toggle">
+          <input v-model="session.areAnimationsPaused" type="checkbox" aria-label="Pausar animaciones intensas">
+          <span>{{ session.areAnimationsPaused ? 'Animaciones en pausa' : 'Pausar animaciones' }}</span>
+        </label>
       </div>
     </div>
     <div class="menu-footer">
